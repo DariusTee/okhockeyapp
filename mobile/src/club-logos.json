@@ -1,0 +1,490 @@
+[
+  {
+    "name": "TuS Düsseldorf-Nord",
+    "aliases": [
+      "TuS Düsseldorf-Nord",
+      "TuS Düsseldorf"
+    ],
+    "country": "de",
+    "file": "de-tus-dusseldorf-nord.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/Logo-TuS-D%C3%BCsseldorf-Nord-128x128.jpg"
+  },
+  {
+    "name": "RSG Berlin",
+    "aliases": [
+      "RSG Berlin"
+    ],
+    "country": "de",
+    "file": "de-rsg-berlin.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2019/08/RSG-Berlin-Logo-JPEG-e1583224832471-90x128.jpg"
+  },
+  {
+    "name": "SG Blue Lions",
+    "aliases": [
+      "RSC Gera Blue Lions"
+    ],
+    "country": "de",
+    "file": "de-sg-blue-lions.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/01_Blue-Lions-Logo_RGB-93x128.jpg"
+  },
+  {
+    "name": "Logo IGR Remscheid",
+    "aliases": [
+      "IGR Remscheid",
+      "IGR White Tigers",
+      "IGR Blue Panthers"
+    ],
+    "country": "de",
+    "file": "de-logo-igr-remscheid.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2019/05/IGR-Remscheid-Logo-2019-128x128.png"
+  },
+  {
+    "name": "SC Bison Calenberg",
+    "aliases": [
+      "SC Bison Calenberg"
+    ],
+    "country": "de",
+    "file": "de-sc-bison-calenberg.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/09/Bison-Calenberg-1-128x128.png"
+  },
+  {
+    "name": "Vereinslogo Böhlitz Ehrenberg",
+    "aliases": [
+      "RHC Aufbau Böhlitz-Ehrenberg",
+      "Aufbau Böhlitz-Ehrenberg"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-bohlitz-ehrenberg.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-Aufbau-B%C3%B6litz-Ehrenberg-106x128.png"
+  },
+  {
+    "name": "Vereinslogo Konstanzer REC",
+    "aliases": [
+      "Konstanzer REC"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-konstanzer-rec.gif",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-Konstanzer-REC-105x128.gif"
+  },
+  {
+    "name": "Vereinslogo Haldensleber SC",
+    "aliases": [
+      "Haldensleber SC"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-haldensleber-sc.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-Haldensleber_SC-95x128.png"
+  },
+  {
+    "name": "SC Moskitos Wuppertal",
+    "aliases": [
+      "SC Moskitos Wuppertal"
+    ],
+    "country": "de",
+    "file": "de-sc-moskitos-wuppertal.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/09/SC-Moskitos-Wuppertal-128x128.png"
+  },
+  {
+    "name": "Vereinslogo TSG Darmstadt",
+    "aliases": [
+      "TSG Darmstadt"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-tsg-darmstadt.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-TSG-Darmstadt-105x128.png"
+  },
+  {
+    "name": "HSG Uni Greifswald",
+    "aliases": [
+      "HSG Uni Greifswald"
+    ],
+    "country": "de",
+    "file": "de-hsg-uni-greifswald.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2020/09/HSG-Uni-Greifswald-128x128.png"
+  },
+  {
+    "name": "Vereinslogo Vorwärts Frankfurt",
+    "aliases": [
+      "TSG Vorwärts Frankfurt"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-vorwarts-frankfurt.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-TSG-Vorw%C3%A4rts-Frankfurt-128x96.jpg"
+  },
+  {
+    "name": "Vereinslogo OSC Berlin",
+    "aliases": [
+      "OSC Berlin"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-osc-berlin.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-osc-berlin-128x128.png"
+  },
+  {
+    "name": "Vereinslogo RRV Gottmadingen",
+    "aliases": [
+      "RRV Gottmadingen"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-rrv-gottmadingen.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-RRV-Gottmadingen-128x128.jpg"
+  },
+  {
+    "name": "Vereinslogo SCC Berlin",
+    "aliases": [
+      "SCC Berlin"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-scc-berlin.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-Scc-Berlin-128x68.png"
+  },
+  {
+    "name": "RESG Walsum",
+    "aliases": [
+      "RESG Walsum"
+    ],
+    "country": "de",
+    "file": "de-resg-walsum.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/Logo-RESG-Walsum_NB-105x128.png"
+  },
+  {
+    "name": "Vereinslogo RSC Mainzspitze",
+    "aliases": [
+      "RSC Mainspitze"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-rsc-mainzspitze.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-RIC-Mainspitze-128x128.jpg"
+  },
+  {
+    "name": "RHC Recklinghausen",
+    "aliases": [
+      "RHC Recklinghausen"
+    ],
+    "country": "de",
+    "file": "de-rhc-recklinghausen.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/Logo-RHC-Recklinghausen_NB-100x128.png"
+  },
+  {
+    "name": "SK Germania Herringen",
+    "aliases": [
+      "SK Germania Herringen"
+    ],
+    "country": "de",
+    "file": "de-sk-germania-herringen.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/09/Logo_SK-Germania-Herringen-119x128.jpg"
+  },
+  {
+    "name": "Vereinslogo Viktoria Lauenau",
+    "aliases": [
+      "Viktoria Lauenau"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-viktoria-lauenau.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-Viktoria-Lauenau-128x52.jpg"
+  },
+  {
+    "name": "Vereinslogo 1860 München",
+    "aliases": [
+      "TSG 1860 München"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-1860-munchen.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-TSG-1860-M%C3%BCnchen-e1529935268292-101x128.png"
+  },
+  {
+    "name": "Vereinslogo SV Altencelle",
+    "aliases": [
+      "SV Altencelle"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-sv-altencelle.gif",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-SV-Altencelle-116x128.gif"
+  },
+  {
+    "name": "Vereinslogo ERV Schweinfurt",
+    "aliases": [
+      "ERV Schweinfurt"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-erv-schweinfurt.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-ERV-Schweinfurt-128x128.jpg"
+  },
+  {
+    "name": "Vereinslogo RSV Weil",
+    "aliases": [
+      "RSV Weil"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-rsv-weil.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-rsv-weil-128x128.png"
+  },
+  {
+    "name": "Vereinslogo GRSC Mönchengladbach",
+    "aliases": [
+      "GRSC Mönchengladbach"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-grsc-monchengladbach.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-GRSC-M%C3%B6nchengladbach-117x128.jpg"
+  },
+  {
+    "name": "Vereinslogo ERSC Schwerte",
+    "aliases": [
+      "ERSC Schwerte"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-ersc-schwerte.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-ERSC-Schwerte-128x128.png"
+  },
+  {
+    "name": "Vereinslogo SpVgg Herten",
+    "aliases": [
+      "RSpVgg Herten"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-spvgg-herten.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-SpVgg-Herten-128x123.jpg"
+  },
+  {
+    "name": "Vereinslogo ESV Ansbach",
+    "aliases": [
+      "ESV Ansbach-Eyb"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-esv-ansbach.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-ESV-Ansbach-Eyb-128x128.png"
+  },
+  {
+    "name": "Vereinslogo SV Allstedt",
+    "aliases": [
+      "SV Allstedt"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-sv-allstedt.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-SV-Allstedt-106x128.jpg"
+  },
+  {
+    "name": "Vereinslogo Motor Falkensee",
+    "aliases": [
+      "Motor Falkensee"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-motor-falkensee.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Logo-Motor-Falkensee-110x128.png"
+  },
+  {
+    "name": "RSC Cronenberg",
+    "aliases": [
+      "RSC Cronenberg",
+      "RSC Crononeberg"
+    ],
+    "country": "de",
+    "file": "de-rsc-cronenberg.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/Logo-RSC-Cronenberg-128x128.png"
+  },
+  {
+    "name": "VfL Hüls",
+    "aliases": [
+      "VfL Hüls"
+    ],
+    "country": "de",
+    "file": "de-vfl-huls.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/04/Logo_VfLH%C3%BCls.png"
+  },
+  {
+    "name": "RSC Gera",
+    "aliases": [
+      "RSC Gera"
+    ],
+    "country": "de",
+    "file": "de-rsc-gera.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/RSC-Gera-123x128.png"
+  },
+  {
+    "name": "ERG Iserlohn",
+    "aliases": [
+      "ERG Iserlohn"
+    ],
+    "country": "de",
+    "file": "de-erg-iserlohn.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/Logo-ERGI-Iserlohn-e1531288118254-128x128.png"
+  },
+  {
+    "name": "RSC Chemnitz",
+    "aliases": [
+      "RSC Chemnitz"
+    ],
+    "country": "de",
+    "file": "de-rsc-chemnitz.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/Chemnitz-111x128.png"
+  },
+  {
+    "name": "Hülser SV Krefeld",
+    "aliases": [
+      "Hülser SV Krefeld",
+      "HSV Krefeld"
+    ],
+    "country": "de",
+    "file": "de-hulser-sv-krefeld.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/Logo-H%C3%BClser-SV-Krefeld-128x128.jpg"
+  },
+  {
+    "name": "Vereinslogo SC Medizin Erfurt",
+    "aliases": [
+      "SC Medizin Erfurt"
+    ],
+    "country": "de",
+    "file": "de-vereinslogo-sc-medizin-erfurt.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/06/Erfurt-128x128.png"
+  },
+  {
+    "name": "SG Eldagser Falcons",
+    "aliases": [
+      "SG Eldagser Falcons"
+    ],
+    "country": "de",
+    "file": "de-sg-eldagser-falcons.jpg",
+    "source": "https://rollhockey.de/wp-content/uploads/2020/06/Logo-Eldagser-Falcons-128x128.jpg"
+  },
+  {
+    "name": "RSC Darmstadt",
+    "aliases": [
+      "RSC Darmstadt"
+    ],
+    "country": "de",
+    "file": "de-rsc-darmstadt.png",
+    "source": "https://rollhockey.de/wp-content/uploads/2018/01/Logo-RSC-Darmstadt-300x300.png"
+  },
+  {
+    "name": "OC Barcelos SAD",
+    "aliases": [
+      "OC Barcelos SAD",
+      "OC Barcelos"
+    ],
+    "country": "pt",
+    "file": "pt-oc-barcelos-sad.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_951.png"
+  },
+  {
+    "name": "FC Porto",
+    "aliases": [
+      "FC Porto"
+    ],
+    "country": "pt",
+    "file": "pt-fc-porto.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_116.png"
+  },
+  {
+    "name": "UD Oliveirense / Simoldes",
+    "aliases": [
+      "UD Oliveirense"
+    ],
+    "country": "pt",
+    "file": "pt-ud-oliveirense-simoldes.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_127.png"
+  },
+  {
+    "name": "Sporting CP",
+    "aliases": [
+      "Sporting CP"
+    ],
+    "country": "pt",
+    "file": "pt-sporting-cp.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_1329.png"
+  },
+  {
+    "name": "J. Pacense / Des Compagnons",
+    "aliases": [
+      "Juventude Pacense",
+      "Juventude de Pacense",
+      "J. Pacense"
+    ],
+    "country": "pt",
+    "file": "pt-j-pacense-des-compagnons.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_123.png"
+  },
+  {
+    "name": "HC Braga SAD/SPORMEX",
+    "aliases": [
+      "HC Braga"
+    ],
+    "country": "pt",
+    "file": "pt-hc-braga-sad-spormex.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_120.png"
+  },
+  {
+    "name": "SL Benfica",
+    "aliases": [
+      "SL Benfica"
+    ],
+    "country": "pt",
+    "file": "pt-sl-benfica.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_1333.png"
+  },
+  {
+    "name": "Riba d' Ave HC / CSJ Group",
+    "aliases": [
+      "Riba d Ave HC",
+      "Riba d'Ave HC"
+    ],
+    "country": "pt",
+    "file": "pt-riba-d-ave-hc-csj-group.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_124.png"
+  },
+  {
+    "name": "AJ Viana",
+    "aliases": [
+      "AJ Viana"
+    ],
+    "country": "pt",
+    "file": "pt-aj-viana.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_129.png"
+  },
+  {
+    "name": "AD Valongo / Colquímica",
+    "aliases": [
+      "AD Valongo"
+    ],
+    "country": "pt",
+    "file": "pt-ad-valongo-colquimica.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_128.png"
+  },
+  {
+    "name": "AD Sanjoanense",
+    "aliases": [
+      "AD Sanjoanense"
+    ],
+    "country": "pt",
+    "file": "pt-ad-sanjoanense.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_125.png"
+  },
+  {
+    "name": "Candelária SC",
+    "aliases": [
+      "Candelária SC"
+    ],
+    "country": "pt",
+    "file": "pt-candelaria-sc.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_122.png"
+  },
+  {
+    "name": "AD Oeiras",
+    "aliases": [
+      "AD Oeiras"
+    ],
+    "country": "pt",
+    "file": "pt-ad-oeiras.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_155.png"
+  },
+  {
+    "name": "SCT / UP TOMAR",
+    "aliases": [
+      "SC Tomar",
+      "SCT Tomar"
+    ],
+    "country": "pt",
+    "file": "pt-sct-up-tomar.png",
+    "source": "https://plataforma.fpp.pt/Files/CLUBE_117.png"
+  }
+]

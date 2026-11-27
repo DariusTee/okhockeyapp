@@ -444,7 +444,20 @@ section {
   display: grid;
   place-items: center;
   flex: none;
+  font-size: 1.5rem;
+  letter-spacing: 0;
 }
+.league-code.wse-logo { background: #071351 url('/logos/wse-champions-league.png') center / 244px auto no-repeat; }
+.league-choices { border: 0; padding: 0; margin: 12px 0 18px; min-width: 0; }
+.league-choices legend { font-weight: 750; margin-bottom: 5px; }
+.league-choices p { color: var(--sub); margin: 0 0 10px; font-size: .86rem; }
+.league-choice-list { max-height: 250px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+.panel .league-choice { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.league-choice:last-child { border-bottom: 0; }
+.league-choice input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+.league-choice > span:nth-child(2) { font-size: 1.25rem; }
+.league-choice b, .league-choice small { display: block; }
+.league-choice small { color: var(--sub); font-size: .78rem; margin-top: 2px; }
 .league > span:nth-child(2) {
   flex: 1;
 }

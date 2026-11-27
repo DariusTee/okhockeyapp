@@ -96,6 +96,12 @@ export async function account(
     const email = emailOf(b.email)
     const user = db.prepare('SELECT * FROM users WHERE email=?').get(email)
     if (path === '/auth/register') {
+      const selected = b.leagues === undefined ? [] : b.leagues
+      if (!Array.isArray(selected) || selected.length > 100 || selected.some((id) => typeof id !== 'string' || id.length > 100))
+        fail(400, 'Bitte gültige Ligen auswählen.')
+      const unique = [...new Set(selected)]
+      const leagues = unique.map((id) => db.prepare('SELECT json_extract(data, \'$.name\') AS name FROM competitions WHERE id=?').get(id))
+      if (leagues.some((league) => !league)) fail(400, 'Eine ausgewählte Liga ist unbekannt.')
       const password = await hashPassword(passwordOf(b.password)),
         id = randomUUID()
       return tx(db, () => {
@@ -107,6 +113,8 @@ export async function account(
             .run(id, email, password).changes
         )
           fail(409, 'Für diese Adresse ist keine Registrierung möglich.')
+        const favorite = db.prepare("INSERT INTO favorites(user,scope,target,label) VALUES(?,'competition',?,?)")
+        unique.forEach((leagueId, index) => favorite.run(id, leagueId, leagues[index].name))
         return session(db, id)
       })
     }

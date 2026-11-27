@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { CalendarDays, Search, Star, Bell, LogOut, Heart } from 'lucide-react'
 import { api, native, connectPush } from './api'
+import { country } from './identity'
 import {
   Back,
   Empty,
@@ -181,7 +182,7 @@ export function League({ data: c, ...controls }) {
       <Back to="#/wettbewerbe" />
       <Heading
         title={c.name}
-        meta={[c.region, c.group, c.season].filter(Boolean).join(' · ')}
+        meta={[country(c.region).join(' '), c.group, c.season].filter(Boolean).join(' · ')}
       />
       <Controls {...controls} scope="competition" id={c.id} name={c.name} />
       {c.source === 'portal' ? (
@@ -420,6 +421,7 @@ export function Favorites({ me, mutate }) {
 }
 export function Profile({
   me,
+  leagues = [],
   onSession,
   onExit,
   theme,
@@ -438,7 +440,15 @@ export function Profile({
   }
   async function submit(e) {
     e.preventDefault()
-    const b = Object.fromEntries(new FormData(e.currentTarget))
+    const form = new FormData(e.currentTarget)
+    const b = Object.fromEntries(form)
+    if (mode === 'register') {
+      b.leagues = form.getAll('leagues')
+      if (!b.leagues.length) {
+        setMessage('Bitte wähle mindestens eine Liga aus.')
+        return
+      }
+    }
     setBusy(true)
     setMessage('')
     try {
@@ -464,6 +474,14 @@ export function Profile({
       setBusy(false)
     }
   }
+  const leagueChoices = leagues.filter((league) =>
+    !league.season || !leagues.some((other) =>
+      other.series === league.series && other.season > league.season,
+    ),
+  ).sort((a, b) =>
+    (a.region || '').localeCompare(b.region || '', 'de') ||
+    a.name.localeCompare(b.name, 'de'),
+  )
   return (
     <>
       <Heading title="Profil" />
@@ -522,7 +540,22 @@ export function Profile({
                 />
               </label>
             )}
-            <button className="primary" disabled={busy}>
+            {mode === 'register' && (
+              <fieldset className="league-choices">
+                <legend>Welche Ligen interessieren dich?</legend>
+                <p>{leagueChoices.length ? 'Wähle eine oder mehrere Ligen. Du kannst deine Favoriten später ändern.' : 'Ligen werden geladen. Bitte prüfe deine Verbindung, falls die Liste leer bleibt.'}</p>
+                <div className="league-choice-list">
+                  {leagueChoices.map((league) => (
+                    <label key={league.id} className="league-choice">
+                      <input type="checkbox" name="leagues" value={league.id} />
+                      <span aria-hidden="true">{country(league.region)[1]}</span>
+                      <span><b>{league.name}</b><small>{[country(league.region)[0], league.group].filter(Boolean).join(' · ')}</small></span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            <button className="primary" disabled={busy || (mode === 'register' && !leagueChoices.length)}>
               {
                 {
                   login: 'Anmelden',

@@ -9,6 +9,7 @@ import {
   Shield,
   ArrowUpRight,
 } from 'lucide-react'
+import { country, teamLogo } from './identity'
 export const statuses = {
   scheduled: 'Angesetzt',
   live: 'Live',
@@ -81,10 +82,13 @@ export function Section({ title, children, link }) {
   )
 }
 export function Mark({ team, large = false }) {
+  const logo = teamLogo(team)
+  const [failed, setFailed] = React.useState(false)
+  React.useEffect(() => setFailed(false), [logo])
   return (
     <span className={'mark ' + (large ? 'large' : '')}>
-      {team.logo ? (
-        <img src={team.logo} alt="" loading="lazy" />
+      {logo && !failed ? (
+        <img src={logo} alt="" loading="lazy" onError={() => setFailed(true)} />
       ) : (
         <Shield size={large ? 30 : 17} strokeWidth={1.5} />
       )}
@@ -130,23 +134,13 @@ export function LeagueList({ items }) {
     <div className="list">
       {items.map((c) => (
         <a className="league" key={c.id} href={href('liga', c.id)}>
-          <span className="league-code">
-            {
-              {
-                Deutschland: 'DE',
-                Portugal: 'PT',
-                Europa: 'EU',
-                Spanien: 'ES',
-                Italien: 'IT',
-                Frankreich: 'FR',
-                Weltweit: 'WM',
-              }[c.region]
-            }
+          <span className={'league-code ' + (['champions', 'champions-women'].includes(c.id) ? 'wse-logo' : '')} aria-hidden="true">
+            {!['champions', 'champions-women'].includes(c.id) && country(c.region)[1]}
           </span>
           <span>
             <b>{c.name}</b>
             <small>
-              {[c.group || c.region, c.season].filter(Boolean).join(' · ')}
+              {[country(c.region)[0], c.group, c.season].filter(Boolean).join(' · ')}
             </small>
           </span>
           <ChevronRight size={17} />

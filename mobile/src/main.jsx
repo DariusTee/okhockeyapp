@@ -292,6 +292,7 @@ function App() {
         {page === 'profil' && ready && (
           <Profile
             {...props}
+            leagues={leagues}
             onSession={session}
             onExit={clear}
             theme={theme}

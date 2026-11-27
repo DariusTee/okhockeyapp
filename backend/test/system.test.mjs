@@ -48,6 +48,15 @@ async function setup(t) {
   }
   return { db, request, mail: () => mail }
 }
+test('Ligaauswahl bei Registrierung wird als Favorit gespeichert und geprüft', async (t) => {
+  const { db, request } = await setup(t)
+  const body = { email: 'ligen@example.invalid', password: 'test-password-01', leagues: [c.id, 'fpp-493', c.id] }
+  assert.equal((await request('/auth/register', 'POST', { ...body, leagues: ['unbekannt'] }))[0], 400)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM users').get().n, 0)
+  const [status, account] = await request('/auth/register', 'POST', body)
+  assert.equal(status, 200)
+  assert.deepEqual(account.favorites.map((f) => f.target).sort(), [c.id, 'fpp-493'].sort())
+})
 test('Konten, zweite Sitzung, Passwortreset und kaskadierende Löschung über HTTP', async (t) => {
   const { db, request, mail } = await setup(t),
     credentials = {
