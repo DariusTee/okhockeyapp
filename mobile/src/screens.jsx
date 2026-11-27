@@ -14,6 +14,8 @@ import {
   Controls,
   Source,
   Mark,
+  Flag,
+  LeagueMark,
   statuses,
   kinds,
   clock,
@@ -182,8 +184,10 @@ export function League({ data: c, ...controls }) {
       <Back to="#/wettbewerbe" />
       <Heading
         title={c.name}
-        meta={[country(c.region).join(' '), c.group, c.season].filter(Boolean).join(' · ')}
+        meta={<><Flag region={c.region} /> {[country(c.region)[0], c.group, c.season].filter(Boolean).join(' · ')}</>}
+        action={<LeagueMark league={c} large />}
       />
+      {['champions', 'champions-women'].includes(c.id) && <img className="league-art" src={import.meta.env.BASE_URL + 'logos/wse-champions-league.png'} alt="Offizielles WSE Champions League Motiv" />}
       <Controls {...controls} scope="competition" id={c.id} name={c.name} />
       {c.source === 'portal' ? (
         <Empty>{c.note}</Empty>
@@ -548,8 +552,8 @@ export function Profile({
                   {leagueChoices.map((league) => (
                     <label key={league.id} className="league-choice">
                       <input type="checkbox" name="leagues" value={league.id} />
-                      <span aria-hidden="true">{country(league.region)[1]}</span>
-                      <span><b>{league.name}</b><small>{[country(league.region)[0], league.group].filter(Boolean).join(' · ')}</small></span>
+                      <LeagueMark league={league} />
+                      <span><b>{league.name}</b><small><Flag region={league.region} /> {country(league.region)[0]}{league.group ? ' · ' + league.group : ''}</small></span>
                     </label>
                   ))}
                 </div>

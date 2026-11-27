@@ -1,15 +1,43 @@
 import clubLogos from './club-logos.json'
 
 const countries = {
-  Deutschland: ['Deutschland', '🇩🇪'],
-  Portugal: ['Portugal', '🇵🇹'],
-  Spanien: ['Spanien', '🇪🇸'],
-  Italien: ['Italien', '🇮🇹'],
-  Frankreich: ['Frankreich', '🇫🇷'],
-  Europa: ['Europa', '🇪🇺'],
-  Weltweit: ['Weltweit', '🌍'],
+  Deutschland: ['Deutschland', 'de'],
+  Portugal: ['Portugal', 'pt'],
+  Spanien: ['Spanien', 'es'],
+  Italien: ['Italien', 'it'],
+  Frankreich: ['Frankreich', 'fr'],
+  Europa: ['Europa', 'eu'],
+  Weltweit: ['Weltweit', 'world'],
 }
-export const country = (region) => countries[region] || [region || 'Unbekannt', '🌐']
+export const country = (region) => {
+  const [name, code] = countries[region] || [region || 'Unbekannt', 'world']
+  return [name, import.meta.env.BASE_URL + 'flags/' + code + '.svg']
+}
+
+export function leagueCode(league) {
+  const name = league.name || ''
+  if (/^([12]) Bundesliga (Herren|Damen)/i.test(name)) {
+    const [, level, gender] = name.match(/^([12]) Bundesliga (Herren|Damen)/i)
+    return level + (gender.toLowerCase() === 'herren' ? 'H' : 'D')
+  }
+  if (/^DRIV Pokal (Herren|Damen)/i.test(name)) return 'DP'
+  if (/^Supercup/i.test(name)) return 'SC'
+  if (/^Regionalliga/i.test(name)) return 'RL'
+  if (/^Rookies/i.test(name)) return 'RK'
+  if (/^Länderpokal/i.test(name)) return 'LP'
+  if (/^[A-D]-Jugend/i.test(name)) return name[0].toUpperCase() + 'J'
+  if (/^Junioren/i.test(name)) return 'JN'
+  if (league.id === 'fpp-493') return 'CP'
+  if (league.id === 'ok-liga') return 'OK'
+  if (league.id === 'serie-a1') return 'A1'
+  if (league.id === 'nationale-1') return 'N1'
+  if (league.id === 'em' || league.id === 'em-women') return 'EM'
+  if (league.id === 'wm') return 'WM'
+  if (league.id === 'champions' || league.id === 'champions-women') return 'CL'
+  if (league.id === 'cup' || league.id === 'cup-women') return 'CUP'
+  if (league.id === 'trophy') return 'TR'
+  return name.split(/\s+/).map((word) => word[0] || '').join('').slice(0, 3).toUpperCase() || 'RH'
+}
 
 const normalize = (value) => String(value || '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')

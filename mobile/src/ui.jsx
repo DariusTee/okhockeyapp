@@ -9,7 +9,8 @@ import {
   Shield,
   ArrowUpRight,
 } from 'lucide-react'
-import { country, teamLogo } from './identity'
+import { country, leagueCode, teamLogo } from './identity'
+import leagueLogos from './league-logos.json'
 export const statuses = {
   scheduled: 'Angesetzt',
   live: 'Live',
@@ -95,6 +96,33 @@ export function Mark({ team, large = false }) {
     </span>
   )
 }
+export function Flag({ region }) {
+  const [name, src] = country(region)
+  return <img className="country-flag" src={src} alt={name === 'Europa' ? 'Europaflagge' : `Flagge ${name}`} loading="lazy" />
+}
+export function LeagueMark({ league, large = false }) {
+  const official = leagueLogos.find((entry) => entry.id === league.id)
+  const [failed, setFailed] = React.useState(false)
+  React.useEffect(() => setFailed(false), [official?.file])
+  if (official && !failed) {
+    const dark = ['champions', 'em', 'em-women', 'fpp-493'].includes(league.id)
+    return (
+      <span className={'league-logo' + (large ? ' large' : '')} style={{ backgroundColor: dark ? '#10172e' : '#fff' }} aria-hidden="true">
+        <img src={import.meta.env.BASE_URL + 'league-logos/' + official.file} alt="" loading="lazy" onError={() => setFailed(true)} />
+      </span>
+    )
+  }
+  const color = {
+    Deutschland: '#a52430', Portugal: '#087058', Spanien: '#ab362a',
+    Italien: '#32647f', Frankreich: '#344a8c', Europa: '#173b83',
+    Weltweit: '#32515e',
+  }[league.region] || '#38505a'
+  return (
+    <span className={'league-badge' + (large ? ' large' : '')} style={{ '--badge-color': color }} aria-hidden="true">
+      <small>OKH</small><b>{leagueCode(league)}</b>
+    </span>
+  )
+}
 export function MatchList({ matches, empty = 'Keine Spiele gemeldet.' }) {
   if (!matches?.length) return <Empty>{empty}</Empty>
   return (
@@ -134,13 +162,11 @@ export function LeagueList({ items }) {
     <div className="list">
       {items.map((c) => (
         <a className="league" key={c.id} href={href('liga', c.id)}>
-          <span className={'league-code ' + (['champions', 'champions-women'].includes(c.id) ? 'wse-logo' : '')} aria-hidden="true">
-            {!['champions', 'champions-women'].includes(c.id) && country(c.region)[1]}
-          </span>
+          <LeagueMark league={c} />
           <span>
             <b>{c.name}</b>
             <small>
-              {[country(c.region)[0], c.group, c.season].filter(Boolean).join(' · ')}
+              <Flag region={c.region} /> {[country(c.region)[0], c.group, c.season].filter(Boolean).join(' · ')}
             </small>
           </span>
           <ChevronRight size={17} />
