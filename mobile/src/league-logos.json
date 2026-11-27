@@ -1,5 +1,11 @@
 [
   {
+    "id": "bundesliga",
+    "file": "rollhockey-bundesliga.png",
+    "source": "https://upload.wikimedia.org/wikipedia/de/8/8a/Logo_Rollhockey_Bundesliga.png",
+    "page": "https://de.wikipedia.org/wiki/Datei:Logo_Rollhockey_Bundesliga.png"
+  },
+  {
     "id": "champions",
     "file": "wse-champions-men.png",
     "source": "https://cdn-img.zerozero.pt/img/logos/competicoes/3819_imgbank_wsecl_20250403102158.png",

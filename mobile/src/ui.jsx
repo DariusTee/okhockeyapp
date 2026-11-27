@@ -101,13 +101,14 @@ export function Flag({ region }) {
   return <img className="country-flag" src={src} alt={name === 'Europa' ? 'Europaflagge' : `Flagge ${name}`} loading="lazy" />
 }
 export function LeagueMark({ league, large = false }) {
-  const official = leagueLogos.find((entry) => entry.id === league.id)
+  const bundesliga = league.region === 'Deutschland' && /\bBundesliga\b/i.test(league.name)
+  const official = leagueLogos.find((entry) => entry.id === (bundesliga ? 'bundesliga' : league.id))
   const [failed, setFailed] = React.useState(false)
   React.useEffect(() => setFailed(false), [official?.file])
   if (official && !failed) {
     const dark = ['champions', 'em', 'em-women', 'fpp-493'].includes(league.id)
     return (
-      <span className={'league-logo' + (large ? ' large' : '')} style={{ backgroundColor: dark ? '#10172e' : '#fff' }} aria-hidden="true">
+      <span className={'league-logo' + (large ? ' large' : '') + (bundesliga ? ' bundesliga' : '')} style={{ backgroundColor: dark ? '#10172e' : '#fff' }} aria-hidden="true">
         <img src={import.meta.env.BASE_URL + 'league-logos/' + official.file} alt="" loading="lazy" onError={() => setFailed(true)} />
       </span>
     )

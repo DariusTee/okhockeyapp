@@ -450,6 +450,8 @@ section {
 .league-logo { width: 44px; height: 44px; display: grid; place-items: center; padding: 3px; border-radius: 11px; box-shadow: inset 0 0 0 1px #0002; flex: none; overflow: hidden; }
 .league-logo img { width: 100%; height: 100%; object-fit: contain; }
 .league-logo.large { width: 56px; height: 56px; padding: 4px; }
+.league-logo.bundesliga { width: 72px; padding: 2px; }
+.league-logo.bundesliga.large { width: 112px; height: 62px; }
 .league-badge::after { content: ''; position: absolute; width: 70%; height: 160%; right: -45%; top: -25%; transform: rotate(25deg); background: #ffffff1b; }
 .league-badge small { margin: 0; color: #fff; font-size: .48rem; line-height: 1; font-weight: 800; letter-spacing: .15em; position: relative; z-index: 1; }
 .league-badge b { color: #fff; font-size: 1.05rem; line-height: 1.1; font-weight: 900; letter-spacing: -.03em; position: relative; z-index: 1; }
@@ -466,6 +468,7 @@ section {
 .league-choice input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
 .league-choice .league-badge { width: 37px; height: 37px; }
 .league-choice .league-logo { width: 37px; height: 37px; }
+.league-choice .league-logo.bundesliga { width: 64px; }
 .league-choice b, .league-choice small { display: block; }
 .league-choice small { color: var(--sub); font-size: .78rem; margin-top: 2px; }
 .league-choice .league-badge small { color: #fff; font-size: .48rem; margin: 0; }
