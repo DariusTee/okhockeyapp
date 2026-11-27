@@ -162,18 +162,6 @@ summary:focus-visible {
     padding: 3px 5px;
   }
 }
-.sport {
-  font-size: 0.69rem;
-  text-transform: uppercase;
-  font-weight: 750;
-  letter-spacing: 0.14em;
-  color: var(--sub);
-}
-@media (max-width: 370px) {
-  .sport {
-    display: none;
-  }
-}
 main {
   max-width: 820px;
   padding: 26px 20px calc(110px + env(safe-area-inset-bottom));

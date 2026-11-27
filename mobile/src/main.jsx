@@ -245,7 +245,6 @@ function App() {
               <img src="/brand.png" alt="" />
             </span>
           </a>
-          <span className="sport">Rollhockey</span>
         </div>
       </div>
       <main key={page + '/' + (id || '')}>
