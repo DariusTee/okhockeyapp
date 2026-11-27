@@ -1,18 +1,21 @@
 import clubLogos from './club-logos.json'
+import deFlag from './assets/flags/de.png?inline'
+import ptFlag from './assets/flags/pt.png?inline'
+import esFlag from './assets/flags/es.png?inline'
+import itFlag from './assets/flags/it.png?inline'
+import frFlag from './assets/flags/fr.png?inline'
+import euFlag from './assets/flags/eu.png?inline'
 
 const countries = {
-  Deutschland: ['Deutschland', 'de'],
-  Portugal: ['Portugal', 'pt'],
-  Spanien: ['Spanien', 'es'],
-  Italien: ['Italien', 'it'],
-  Frankreich: ['Frankreich', 'fr'],
-  Europa: ['Europa', 'eu'],
-  Weltweit: ['Weltweit', 'world'],
+  Deutschland: ['Deutschland', deFlag],
+  Portugal: ['Portugal', ptFlag],
+  Spanien: ['Spanien', esFlag],
+  Italien: ['Italien', itFlag],
+  Frankreich: ['Frankreich', frFlag],
+  Europa: ['Europa', euFlag],
+  Weltweit: ['Weltweit', null],
 }
-export const country = (region) => {
-  const [name, code] = countries[region] || [region || 'Unbekannt', 'world']
-  return [name, import.meta.env.BASE_URL + 'flags/' + code + '.svg']
-}
+export const country = (region) => countries[region] || [region || 'Unbekannt', null]
 
 export function leagueCode(league) {
   const name = league.name || ''

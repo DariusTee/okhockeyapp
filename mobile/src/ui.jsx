@@ -7,6 +7,7 @@ import {
   CalendarDays,
   Radio,
   Shield,
+  Globe2,
   ArrowUpRight,
 } from 'lucide-react'
 import { country, leagueCode, teamLogo } from './identity'
@@ -98,7 +99,8 @@ export function Mark({ team, large = false }) {
 }
 export function Flag({ region }) {
   const [name, src] = country(region)
-  return <img className="country-flag" src={src} alt={name === 'Europa' ? 'Europaflagge' : `Flagge ${name}`} loading="lazy" />
+  if (!src) return <Globe2 className="country-flag" size={18} role="img" aria-label={name} />
+  return <img className="country-flag" src={src} alt={name === 'Europa' ? 'Europaflagge' : `Flagge ${name}`} />
 }
 export function LeagueMark({ league, large = false }) {
   const bundesliga = league.region === 'Deutschland' && /\bBundesliga\b/i.test(league.name)
