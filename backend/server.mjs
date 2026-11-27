@@ -249,7 +249,7 @@ export function appServer(
             ),
         )
         if (
-          req.method !== 'GET' ||
+          !['GET', 'HEAD'].includes(req.method) ||
           !file.startsWith(resolve(dist) + sep) ||
           !existsSync(file) ||
           !statSync(file).isFile()
@@ -262,9 +262,16 @@ export function appServer(
             '.css': 'text/css',
             '.js': 'application/javascript',
             '.png': 'image/png',
+            '.svg': 'image/svg+xml',
+            '.jpg': 'image/jpeg',
+            '.jpeg': 'image/jpeg',
+            '.gif': 'image/gif',
+            '.webp': 'image/webp',
+            '.ico': 'image/x-icon',
             '.woff2': 'font/woff2',
           }[extname(file)] || 'application/octet-stream',
         )
+        if (req.method === 'HEAD') return res.end()
         return createReadStream(file).pipe(res)
       }
       const auth = identify(db, req.headers.authorization),

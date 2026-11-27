@@ -19,6 +19,9 @@ sudo touch /etc/okhockey/worker.env
 "${dc[@]}" cp caddy:/data/caddy/pki/authorities/local/root.crt "$work/root.crt"
 client=(curl --silent --show-error --cacert "$work/root.crt" --noproxy '*' --resolve api.okhockey.de:443:127.0.0.1)
 "${client[@]}" -f https://api.okhockey.de/ready
+[[ $("${client[@]}" -f -o /dev/null -w '%{content_type}' https://api.okhockey.de/flags/de.svg) == image/svg+xml ]]
+[[ $("${client[@]}" -f -o /dev/null -w '%{content_type}' https://api.okhockey.de/league-logos/ok-liga.png) == image/png ]]
+[[ $("${client[@]}" -f -o /dev/null -w '%{content_type}' https://api.okhockey.de/logos/de-tus-dusseldorf-nord.jpg) == image/jpeg ]]
 [[ $("${client[@]}" -o /dev/null -w '%{http_code}' https://api.okhockey.de/admin) == 401 ]]
 "${client[@]}" -f -u admin:test-only https://api.okhockey.de/admin/status | jq -e '.worker.ok and (.sources | length>0)'
 for n in {1..8}; do
@@ -27,4 +30,4 @@ for n in {1..8}; do
   [[ $code == 200 ]]
 done
 [[ $code == 429 ]]
-echo 'HTTPS, Zertifikatskette, Worker, Adminschutz und API-Limit geprüft.'
+echo 'HTTPS, Zertifikatskette, Bilddateien, Worker, Adminschutz und API-Limit geprüft.'
