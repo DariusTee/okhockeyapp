@@ -237,10 +237,12 @@ function App() {
     <>
       <div className="top">
         <div className="topin">
-          <a className="brand" href="#/übersicht">
-            <img src="/brand.png" alt="" />
-            <span>
-              OK<b>Hockey</b>
+          <a className="brand" href="#/übersicht" aria-label="OKHockey · Übersicht">
+            <span className="brand-symbol" aria-hidden="true">
+              <img src="/brand.png" alt="" />
+            </span>
+            <span className="brand-wordmark" aria-hidden="true">
+              <img src="/brand.png" alt="" />
             </span>
           </a>
           <span className="sport">Rollhockey</span>

@@ -114,20 +114,53 @@ summary:focus-visible {
   justify-content: space-between;
 }
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 1.25rem;
-  font-weight: 850;
-  letter-spacing: -0.055em;
+  gap: 3px;
+  flex-shrink: 0;
 }
-.brand b {
-  font-weight: 620;
+.brand-symbol,
+.brand-wordmark {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  flex: none;
 }
-.brand img {
-  width: 33px;
-  height: 33px;
-  object-fit: contain;
+.brand-symbol {
+  width: 36px;
+  height: 27px;
+}
+.brand-symbol img {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  max-width: none;
+  left: -5px;
+  top: -5px;
+}
+.brand-wordmark {
+  width: 149px;
+  height: 25px;
+}
+.brand-wordmark img {
+  position: absolute;
+  width: 164px;
+  height: 164px;
+  max-width: none;
+  left: -8px;
+  top: -115px;
+}
+:root[data-theme='dark'] .brand {
+  background: #f5f5f3;
+  border-radius: 8px;
+  padding: 3px 5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .brand {
+    background: #f5f5f3;
+    border-radius: 8px;
+    padding: 3px 5px;
+  }
 }
 .sport {
   font-size: 0.69rem;
