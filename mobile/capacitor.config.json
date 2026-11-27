@@ -1,0 +1,15 @@
+{
+  "appId": "de.okhockey.app",
+  "appName": "OKHockey",
+  "webDir": "dist",
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "banner",
+        "list"
+      ]
+    }
+  }
+}

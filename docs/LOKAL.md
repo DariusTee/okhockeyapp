@@ -31,7 +31,8 @@ Unter `/ready` zeigen `api` und `worker` die Bereitschaft an. Unter `/admin` mit
    ```
 
 3. Die Datei `DEV/okhockey-dev-ca.crt` per USB auf das eigene Testhandy übertragen und über die Android-Einstellungen als **CA-Zertifikat** installieren. Der Menüpfad unterscheidet sich nach Hersteller. Anschließend im Browser **die vom PC ausgegebene HTTPS-Adresse** mit `/ready` öffnen. Für einen ersten Test der Oberfläche genügt der Browser.
-4. Für die native App das Android-Projekt aus dem vollständigen OKHockey-Workspace verwenden. Node.js 24 und Android Studio mit passendem Android SDK installieren. Im Projektordner ausführen:
+4. Für den direkten Gerätetest die Datei **OKHockey-WLAN.apk** aus dem jüngsten Android-Testrelease herunterladen, auf dem Handy installieren und beim ersten Start die vom PC ausgegebene HTTPS-Adresse eingeben. Die Test-APK verwendet die eigene Paketkennung `de.okhockey.app.dev`. Für die Installation außerhalb des Play Stores bittet Android bei Bedarf um Erlaubnis für die verwendete Download-App. Die vorgebaute APK enthält keine Firebase-Zugangskonfiguration. Jede CI-Version ist mit einem temporären Debug-Schlüssel signiert. Bei einem Signaturkonflikt die frühere Test-APK zunächst deinstallieren. [Android-Testreleases](https://github.com/DariusTee/okhockeyapp/releases)
+5. Für Änderungen an der nativen App oder Tests mit deinem Firebase-Testprojekt Node.js 24 und Android Studio mit passendem Android SDK installieren. Im Projektordner ausführen:
 
    ```powershell
    npm.cmd ci --prefix mobile
@@ -42,7 +43,7 @@ Unter `/ready` zeigen `api` und `worker` die Bereitschaft an. Unter `/admin` mit
    Pop-Location
    ```
 
-5. In Android Studio `mobile/android` öffnen. Das per USB verbundene Handy mit aktivem USB-Debugging auswählen, die Variante **debug** starten und anschließend über das WLAN testen. Der Debug-Build verwendet die Paketkennung `de.okhockey.app.dev`, eigenen App-Speicher und darf der installierten Test-CA vertrauen. Die Release-App verwendet die öffentlichen Systemzertifikate. Für einen späteren Release `VITE_API_URL` vor dem Build auf die produktive HTTPS-Adresse setzen. [Android-Netzwerksicherheitskonfiguration](https://developer.android.com/privacy-and-security/security-config)
+6. In Android Studio `mobile/android` öffnen. Das per USB verbundene Handy mit aktivem USB-Debugging auswählen, die Variante **debug** starten und anschließend über das WLAN testen. Der Debug-Build verwendet die Paketkennung `de.okhockey.app.dev`, eigenen App-Speicher und darf der installierten Test-CA vertrauen. Die Release-App verwendet die öffentlichen Systemzertifikate. Für einen späteren Release `VITE_API_URL` vor dem Build auf die produktive HTTPS-Adresse setzen. [Android-Netzwerksicherheitskonfiguration](https://developer.android.com/privacy-and-security/security-config)
 
 ## 3. Entwickeln, Daten und Zugangsdaten verwalten
 
