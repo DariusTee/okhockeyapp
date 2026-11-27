@@ -1,0 +1,12 @@
+[Unit]
+Description=OKHockey committed release
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/okhockey/okhockeyctl start
+TimeoutStartSec=15min
+[Install]
+WantedBy=multi-user.target

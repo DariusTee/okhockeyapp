@@ -1,0 +1,9 @@
+[Unit]
+Description=OKHockey update
+After=docker.service network-online.target
+Requires=docker.service
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/opt/okhockey/okhockeyctl update
+TimeoutStartSec=6h

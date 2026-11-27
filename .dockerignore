@@ -1,0 +1,15 @@
+**
+!backend/
+!backend/*.mjs
+!backend/package*.json
+!backend/sources/
+!backend/sources/**
+!mobile/
+!mobile/package*.json
+!mobile/index.html
+!mobile/vite.config.mjs
+!mobile/src/
+!mobile/src/**
+!mobile/public/
+!mobile/public/**
+

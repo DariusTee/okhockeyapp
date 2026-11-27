@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 077
+root=${OKHOCKEY_ROOT:-/opt/okhockey}
+state=${OKHOCKEY_STATE:-/var/lib/okhockey}
+conf=${OKHOCKEY_CONFIG:-/etc/okhockey}
+[[ -r $conf/image-repository && -w $state ]] || { echo 'Kein Zugriff auf die Betriebsdaten. Bitte mit sudo aufrufen.' >&2; exit 1; }
+repo=$(cat "$conf/image-repository")
+[[ $repo =~ ^ghcr\.io/[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$ ]]
+current=$(cat "$state/current" 2>/dev/null || true)
+compose() {
+  APP_IMAGE="$1" docker compose --project-name okhockey --file "$root/compose.yaml" "${@:2}"
+}
+activate() {
+  compose "$1" up -d --wait --wait-timeout 210 || return 1
+  curl -fsS --max-time 5 http://127.0.0.1:4173/ready >/dev/null
+}
+commit_file() { printf '%s\n' "$2" > "$1.tmp"; mv -f -- "$1.tmp" "$1"; }
+valid_digest() { [[ ${1%@*} == "$repo" && ${1##*@} =~ ^sha256:[a-f0-9]{64}$ ]]; }
+case ${1:-status} in
+  status) compose "${current:?Erstinstallation fehlt}" ps; exit ;;
+  logs) compose "${current:?}" logs --tail=100 "${@:2}"; exit ;;
+  push-check) compose "${current:?}" exec -T worker node backend/push-check.mjs "${@:2}"; exit ;;
+esac
+exec 9>"$state/operation.lock"
+if [[ ${1:-} == monitor ]]; then flock -n 9 || exit 0; else flock -w 600 9; fi
+# Refresh after acquiring the lock: another deployment may just have committed.
+current=$(cat "$state/current" 2>/dev/null || true)
+case ${1:-} in
+  start)
+    valid_digest "$current"
+    activate "$current"
+    ;;
+  stop)
+    valid_digest "$current"
+    compose "$current" stop
+    ;;
+  update|rollback)
+    action=$1
+    if [[ $action == rollback ]]; then
+      candidate=$(cat "$state/previous")
+    else
+      docker pull "$repo:production"
+      candidate=$(docker image inspect "$repo:production" --format '{{range .RepoDigests}}{{println .}}{{end}}' | awk -v p="$repo@" 'index($0,p)==1 {print;exit}')
+    fi
+    valid_digest "$candidate" || { echo 'Ungültiger Image-Digest.' >&2; exit 1; }
+    if [[ $candidate == "$current" ]]; then exit 0; fi
+    if [[ $action == update && ${2:-} != --retry && $(cat "$state/rejected" 2>/dev/null || true) == "$candidate" ]]; then
+      echo 'Dieser Release-Digest wurde bereits zurückgewiesen. Für einen erneuten Versuch update --retry verwenden.' >&2
+      exit 1
+    fi
+    if [[ $current ]]; then
+      valid_digest "$current"
+    fi
+    if [[ -s $state/data/hockey.sqlite ]]; then
+      "$root/backup.sh" run
+    fi
+    # The committed digest stays in place until both new containers are healthy.
+    if ! activate "$candidate"; then
+      echo "Aktivierung fehlgeschlagen: $candidate" >&2
+      commit_file "$state/rejected" "$candidate"
+      if [[ $current ]]; then activate "$current" || echo 'Rollback fehlgeschlagen. Betriebsstatus prüfen.' >&2; fi
+      exit 1
+    fi
+    obsolete=$(cat "$state/previous" 2>/dev/null || true)
+    if [[ $current ]]; then commit_file "$state/previous" "$current"; fi
+    commit_file "$state/current" "$candidate"
+    rm -f -- "$state/rejected"
+    if valid_digest "$obsolete" && [[ $obsolete != "$current" && $obsolete != "$candidate" ]]; then
+      docker image rm "$obsolete" >/dev/null || true
+    fi
+    ;;
+  backup) "$root/backup.sh" "${@:2}" ;;
+  monitor)
+    valid_digest "$current"
+    for service in api worker caddy; do
+      id=$(compose "$current" ps -aq "$service")
+      health=missing
+      if [[ $id ]]; then
+        health=$(docker inspect --format '{{if .State.Running}}{{if .State.Health}}{{.State.Health.Status}}{{else}}running{{end}}{{else}}stopped{{end}}' "$id")
+      fi
+      case $health in
+        unhealthy) echo "$service ist ungesund. Neustart."; compose "$current" restart "$service";;
+        stopped|missing) echo "$service ist ausgefallen. Start."; compose "$current" up -d "$service";;
+      esac
+    done
+    curl --fail --silent --show-error --max-time 10 --resolve api.okhockey.de:443:127.0.0.1 https://api.okhockey.de/ready >/dev/null
+    last=$(cat "$state/backup-ok" 2>/dev/null || echo 0)
+    (( $(date +%s) - last < 36*3600 )) || { echo 'Letztes vollständiges Backup älter als 36 Stunden.' >&2; exit 1; }
+    # shellcheck source=/dev/null
+    source "$conf/monitor.env"
+    if [[ -n ${MONITOR_PING_URL:-} ]]; then
+      [[ $MONITOR_PING_URL == https://* ]]
+      curl -fsS --max-time 8 --output /dev/null "$MONITOR_PING_URL"
+    fi
+    ;;
+  *) echo 'Aufruf: okhockeyctl status | logs [Dienst] | start | stop | update [--retry] | rollback | backup [init|restore ...] | monitor | push-check ...' >&2; exit 2 ;;
+esac

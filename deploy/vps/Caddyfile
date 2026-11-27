@@ -1,0 +1,15 @@
+{
+    admin off
+}
+api.okhockey.de {
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+    }
+    reverse_proxy 127.0.0.1:4173 {
+        header_up X-OKHockey-Client {http.request.remote.host}
+        header_up X-OKHockey-Proxy {$PROXY_TOKEN}
+    }
+}

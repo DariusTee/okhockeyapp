@@ -1,0 +1,59 @@
+name: okhockey
+x-backend: &backend
+  image: ${APP_IMAGE:?Release-Digest fehlt}
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  volumes:
+    - /var/lib/okhockey/data:/project/runtime
+  tmpfs: ["/tmp:size=32m,mode=1777"]
+  logging: &logs
+    driver: local
+    options: {max-size: "8m", max-file: "3"}
+services:
+  api:
+    <<: *backend
+    network_mode: host
+    env_file:
+      - /etc/okhockey/api.env
+      - /etc/okhockey/proxy.env
+    environment:
+      HOST: 127.0.0.1
+      PORT: 4173
+      DATABASE_PATH: /project/runtime/hockey.sqlite
+    healthcheck:
+      test: ["CMD","node","backend/healthcheck.mjs","api"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+  worker:
+    <<: *backend
+    command: ["node","backend/worker.mjs"]
+    env_file: [/etc/okhockey/worker.env]
+    environment:
+      DATABASE_PATH: /project/runtime/hockey.sqlite
+    healthcheck:
+      test: ["CMD","node","backend/healthcheck.mjs","worker"]
+      interval: 20s
+      timeout: 6s
+      retries: 3
+      start_period: 100s
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    network_mode: host
+    env_file: [/etc/okhockey/proxy.env]
+    volumes:
+      - /opt/okhockey/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    logging: *logs
+volumes:
+  caddy-data:
+  caddy-config:

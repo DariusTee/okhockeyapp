@@ -1,0 +1,779 @@
+[
+  {
+    "league": "643",
+    "name": "1 Bundesliga Herren",
+    "group": "National",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "647",
+    "name": "1 Bundesliga Damen",
+    "group": "National",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "599",
+    "name": "2 Bundesliga Herren",
+    "group": "National",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "646",
+    "name": "2 Bundesliga Damen",
+    "group": "National",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "667",
+    "name": "1 Bundesliga Herren Play-Off",
+    "group": "National",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "668",
+    "name": "1 Bundesliga Herren Platzierungsrunde",
+    "group": "National",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "665",
+    "name": "Final-Four 2 Bundesliga Herren",
+    "group": "National",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "666",
+    "name": "1 Bundesliga Damen Play-Off",
+    "group": "National",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "626",
+    "name": "2 Bundesliga Damen Abschlussturnier",
+    "group": "National",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "600",
+    "name": "Supercup Damen",
+    "group": "Supercup",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "663",
+    "name": "Supercup Herren",
+    "group": "Supercup",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "664",
+    "name": "DRIV Pokal Herren",
+    "group": "Pokal Wettbewerbe",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "648",
+    "name": "DRIV Pokal Damen",
+    "group": "Pokal Wettbewerbe",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "655,628",
+    "name": "Länderpokal A-Jugend",
+    "group": "Pokal Wettbewerbe",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "656,627",
+    "name": "Länderpokal B-Jugend",
+    "group": "Pokal Wettbewerbe",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "657",
+    "name": "Regionalliga",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "619",
+    "name": "Regionalliga Final 4",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "",
+    "name": "Junioren",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "650",
+    "name": "A-Jugend",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "604",
+    "name": "A-Jugend w.",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "651",
+    "name": "B-Jugend",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "652",
+    "name": "C-Jugend",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "653",
+    "name": "D-Jugend",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "654",
+    "name": "Rookies Landesmeisterschaft",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "642",
+    "name": "Rookies Winterrunde",
+    "group": "NRW",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "644",
+    "name": "Junioren",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "658",
+    "name": "A-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "659",
+    "name": "B-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "660",
+    "name": "C-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "661",
+    "name": "D-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "662",
+    "name": "Rookies",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "645",
+    "name": "Regionalliga",
+    "group": "Süddeutsche Meisterschaften",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "625",
+    "name": "Regionalliga",
+    "group": "Friends League",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "621",
+    "name": "A-Jugend",
+    "group": "Friends League",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "622",
+    "name": "B-Jugend",
+    "group": "Friends League",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "623",
+    "name": "C-Jugend",
+    "group": "Friends League",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "624",
+    "name": "D-Jugend",
+    "group": "Friends League",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "620",
+    "name": "Rookies",
+    "group": "Friends League",
+    "season": "2026/27",
+    "seasonId": 30
+  },
+  {
+    "league": "402,390",
+    "name": "Junioren (Cronenberg)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "391,450",
+    "name": "A-Jugend (Düsseldorf)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "453",
+    "name": "A-Jugend weiblich (Remscheid)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "396,397",
+    "name": "B-Jugend (Düsseldorf)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "399,400",
+    "name": "C-Jugend (Remscheid)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "393,395",
+    "name": "D-Jugend (Cronenberg)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "449",
+    "name": "Rookie-Cup (Recklinghausen)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "407",
+    "name": "1 Bundesliga Herren",
+    "group": "National",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "411",
+    "name": "1 Bundesliga Damen",
+    "group": "National",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "384",
+    "name": "2 Bundesliga Herren",
+    "group": "National",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "410",
+    "name": "2 Bundesliga Damen",
+    "group": "National",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "431",
+    "name": "1 Bundesliga Herren Play-Off",
+    "group": "National",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "430",
+    "name": "1 Bundesliga Damen Play-Off",
+    "group": "National",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "429",
+    "name": "Final-Four 2 Bundesliga Herren",
+    "group": "National",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "443",
+    "name": "2 Bundesliga Damen Abschlussturnier",
+    "group": "National",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "385",
+    "name": "Supercup Damen",
+    "group": "Supercup",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "427",
+    "name": "Supercup Herren",
+    "group": "Supercup",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "428",
+    "name": "DRIV Pokal Herren",
+    "group": "Pokal Wettbewerbe",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "412",
+    "name": "DRIV Pokal Damen",
+    "group": "Pokal Wettbewerbe",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "419,445",
+    "name": "Länderpokal A-Jugend",
+    "group": "Pokal Wettbewerbe",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "420,444",
+    "name": "Länderpokal B-Jugend",
+    "group": "Pokal Wettbewerbe",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "421",
+    "name": "Regionalliga",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "404",
+    "name": "Regionalliga Final 4",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "413",
+    "name": "Junioren",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "414",
+    "name": "A-Jugend",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "389",
+    "name": "A-Jugend w.",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "415",
+    "name": "B-Jugend",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "416",
+    "name": "C-Jugend",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "417",
+    "name": "D-Jugend",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "418",
+    "name": "Rookies Landesmeisterschaft",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "406",
+    "name": "Rookies Winterrunde",
+    "group": "NRW",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "408",
+    "name": "Junioren",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "422",
+    "name": "A-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "423",
+    "name": "B-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "425",
+    "name": "D-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2025/26",
+    "seasonId": 29
+  },
+  {
+    "league": "381,369",
+    "name": "Junioren (Cronenberg)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "370",
+    "name": "A-Jugend (Düsseldorf)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "375,376",
+    "name": "B-Jugend (Remscheid)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "378,379",
+    "name": "C-Jugend (Gera)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "372,374",
+    "name": "D-Jugend (Düsseldorf)",
+    "group": "Deutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "324",
+    "name": "1 Bundesliga Herren",
+    "group": "National",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "328",
+    "name": "1 Bundesliga Damen",
+    "group": "National",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "325",
+    "name": "2 Bundesliga Herren",
+    "group": "National",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "327",
+    "name": "2 Bundesliga Damen",
+    "group": "National",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "366",
+    "name": "1 Bundesliga Herren Play-Off",
+    "group": "National",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "365",
+    "name": "1 Bundesliga Damen Play-Off",
+    "group": "National",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "367",
+    "name": "1 Bundesliga Herren Play-Out",
+    "group": "National",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "368",
+    "name": "Final-Four 2 Bundesliga Herren",
+    "group": "National",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "329",
+    "name": "Supercup Damen",
+    "group": "Supercup",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "326",
+    "name": "Supercup Herren",
+    "group": "Supercup",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "330",
+    "name": "DRIV Pokal Herren",
+    "group": "Pokal Wettbewerbe",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "331",
+    "name": "DRIV Pokal Damen",
+    "group": "Pokal Wettbewerbe",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "341",
+    "name": "Länderpokal A-Jugend",
+    "group": "Pokal Wettbewerbe",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "342",
+    "name": "Länderpokal B-Jugend",
+    "group": "Pokal Wettbewerbe",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "343",
+    "name": "Regionalliga",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "383",
+    "name": "Regionalliga Final 4",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "332",
+    "name": "Junioren",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "333",
+    "name": "A-Jugend",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "352",
+    "name": "A-Jugend w.",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "334",
+    "name": "B-Jugend",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "335",
+    "name": "C-Jugend",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "336",
+    "name": "D-Jugend",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "340",
+    "name": "Rookies Landesmeisterschaft",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "361",
+    "name": "Rookies Winterrunde",
+    "group": "NRW",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "349",
+    "name": "Regionalliga",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "350",
+    "name": "Junioren",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "344",
+    "name": "A-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "355",
+    "name": "A-Jugend w.",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "345",
+    "name": "B-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "346",
+    "name": "C-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "347",
+    "name": "D-Jugend",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "348",
+    "name": "Rookies",
+    "group": "Ostdeutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  },
+  {
+    "league": "351",
+    "name": "Regionalliga",
+    "group": "Süddeutsche Meisterschaften",
+    "season": "2024/25",
+    "seasonId": 25
+  }
+]

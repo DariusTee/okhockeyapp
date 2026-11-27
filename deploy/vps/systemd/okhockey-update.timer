@@ -1,0 +1,8 @@
+[Unit]
+Description=Schedule OKHockey update
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=15min
+RandomizedDelaySec=60
+[Install]
+WantedBy=timers.target
