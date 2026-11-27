@@ -127,28 +127,28 @@ summary:focus-visible {
   flex: none;
 }
 .brand-symbol {
-  width: 36px;
-  height: 27px;
+  width: 50px;
+  height: 39px;
 }
 .brand-symbol img {
   position: absolute;
-  width: 46px;
-  height: 46px;
+  width: 60px;
+  height: 60px;
   max-width: none;
   left: -5px;
-  top: -5px;
+  top: -4px;
 }
 .brand-wordmark {
-  width: 149px;
-  height: 25px;
+  width: 176px;
+  height: 35px;
 }
 .brand-wordmark img {
   position: absolute;
-  width: 164px;
-  height: 164px;
+  width: 190px;
+  height: 190px;
   max-width: none;
-  left: -8px;
-  top: -115px;
+  left: -7px;
+  top: -135px;
 }
 :root[data-theme='dark'] .brand {
   background: #f5f5f3;
@@ -168,6 +168,11 @@ summary:focus-visible {
   font-weight: 750;
   letter-spacing: 0.14em;
   color: var(--sub);
+}
+@media (max-width: 370px) {
+  .sport {
+    display: none;
+  }
 }
 main {
   max-width: 820px;
