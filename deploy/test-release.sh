@@ -6,6 +6,7 @@ temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 export OKHOCKEY_STATE="$temp/state" OKHOCKEY_ROOT="$temp/app" OKHOCKEY_CONFIG="$temp/etc"
 mkdir -p "$OKHOCKEY_STATE/data" "$OKHOCKEY_ROOT" "$OKHOCKEY_CONFIG" "$temp/bin"
+cp "$(dirname "$ctl")/network.env" "$OKHOCKEY_CONFIG/network.env"
 export PATH="$temp/bin:$PATH"
 repo=ghcr.io/example/okhockey
 printf '%s\n' "$repo" > "$OKHOCKEY_CONFIG/image-repository"

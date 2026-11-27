@@ -18,7 +18,7 @@ const german = rows.map(({ league, name, seasonId, group, season }) => ({
   group,
   series: ['driv', group, name].join('/'),
   region: 'Deutschland',
-  url: 'https://spielplan.rollhockey.de/lm/saison/' + seasonId + (league ? '/liga/' + league : ''),
+  url: process.env.DRIV_PORTAL_URL + '/lm/saison/' + seasonId + (league ? '/liga/' + league : ''),
 }))
 const portals = [
   [
@@ -67,7 +67,7 @@ export const catalog = [
     series: 'fpp-placard',
     group: 'Fase Regular',
     source: 'fpp',
-    url: 'https://hp.fpp.pt/Competicao/493',
+    url: process.env.FPP_URL + '/Competicao/493',
   },
   ...cups,
   ...finals,

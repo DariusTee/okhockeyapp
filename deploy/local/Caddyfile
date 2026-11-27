@@ -1,0 +1,13 @@
+{
+    admin off
+    default_sni {$LAN_HOST}
+    auto_https disable_redirects
+}
+https://{$LAN_HOST} {
+    tls internal
+    encode zstd gzip
+    reverse_proxy {$API_UPSTREAM} {
+        header_up X-OKHockey-Client {http.request.remote.host}
+        header_up X-OKHockey-Proxy {$PROXY_TOKEN}
+    }
+}

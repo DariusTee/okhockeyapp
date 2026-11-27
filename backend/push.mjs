@@ -34,6 +34,12 @@ export async function sendPush(
   d,
   { request = fetch, session = connect, tokenForGoogle = fcmToken } = {},
 ) {
+  const mode = env.PUSH_MODE || (env.APP_ENV === 'development' ? 'simulate' : 'send')
+  if (mode === 'simulate') {
+    console.log('Push simuliert', d.platform, d.kind || 'Einzeltest')
+    return 'simulated'
+  }
+  if (mode !== 'send') throw Error('Unbekannter PUSH_MODE')
   const collapse = createHash('sha256')
     .update(d.eventKey)
     .digest('hex')
@@ -42,7 +48,7 @@ export async function sendPush(
     if (!env.FCM_PROJECT_ID) throw Error('FCM nicht konfiguriert')
     const token = await tokenForGoogle()
     const r = await request(
-      'https://fcm.googleapis.com/v1/projects/' +
+      env.FCM_API_URL + '/projects/' +
         encodeURIComponent(env.FCM_PROJECT_ID) +
         '/messages:send',
       {
@@ -82,8 +88,8 @@ export async function sendPush(
   const jwt = appleToken()
   const origin =
     env.APNS_SANDBOX === '1'
-      ? 'https://api.sandbox.push.apple.com'
-      : 'https://api.push.apple.com'
+      ? env.APNS_SANDBOX_URL
+      : env.APNS_API_URL
   return new Promise((resolve, reject) => {
     const client = session(origin)
     const timeout = setTimeout(() => {

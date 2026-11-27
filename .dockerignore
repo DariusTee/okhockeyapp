@@ -1,6 +1,7 @@
 **
 !backend/
 !backend/*.mjs
+!backend/defaults.env
 !backend/package*.json
 !backend/sources/
 !backend/sources/**

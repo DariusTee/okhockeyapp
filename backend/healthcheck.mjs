@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite'
+import { probeOrigin } from './settings.mjs'
 import { workerState } from './operations.mjs'
 
 try {
@@ -10,7 +11,7 @@ try {
     if (!healthy) process.exitCode = 1
   } else {
     const response = await fetch(
-      'http://127.0.0.1:' + (process.env.PORT || 4173) + '/health',
+      new URL('/health', probeOrigin()),
       { signal: AbortSignal.timeout(3000) },
     )
     if (!response.ok || !(await response.json()).ok) process.exitCode = 1

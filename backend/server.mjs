@@ -1,4 +1,5 @@
 import { createServer } from 'node:http'
+import { probeOrigin } from './settings.mjs'
 import { existsSync, createReadStream, statSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { extname, resolve, sep } from 'node:path'
@@ -170,8 +171,7 @@ export function appServer(
   } = {},
 ) {
   const origins = new Set([
-    'capacitor://localhost',
-    'https://localhost',
+    ...process.env.NATIVE_ORIGINS.split(',').filter(Boolean),
     ...(process.env.ALLOWED_ORIGINS || '').split(',').filter(Boolean),
   ])
   return createServer(async (req, res) => {
@@ -183,7 +183,7 @@ export function appServer(
       res.end(JSON.stringify(value))
     }
     try {
-      const url = new URL(req.url, 'http://localhost')
+      const url = new URL(req.url, probeOrigin())
       const admin = ['/admin', '/admin/', '/admin/status'].includes(
         url.pathname,
       )
@@ -318,7 +318,7 @@ if (
   const db = openDb(),
     server = appServer(db),
     port = Number(process.env.PORT || 4173)
-  server.listen(port, process.env.HOST || '127.0.0.1', () =>
+  server.listen(port, process.env.HOST, () =>
     console.log('OKHockey API auf Port ' + port),
   )
   for (const sig of ['SIGTERM', 'SIGINT'])

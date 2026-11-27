@@ -1,0 +1,28 @@
+name: Ubuntu-Neuinstallation
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Backend-Release]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: okhockey-ubuntu-neuinstallation
+  cancel-in-progress: false
+jobs:
+  install:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils acl
+      - name: KVM auf diesem Runner aktivieren
+        run: if [ -e /dev/kvm ]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+      - name: Leeres Ubuntu installieren, sichern und neu starten
+        run: bash deploy/test-fresh.sh

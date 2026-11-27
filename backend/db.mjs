@@ -28,6 +28,16 @@ export function openDb(file = process.env.DATABASE_PATH || defaultFile) {
   if (file !== ':memory:')
     mkdirSync(dirname(resolve(file)), { recursive: true })
   const db = new DatabaseSync(file)
+  const environment = process.env.APP_ENV
+  if (environment) {
+    try {
+      if (!['development', 'production'].includes(environment)) throw Error('Ungültige APP_ENV')
+      db.exec('PRAGMA busy_timeout=10000; CREATE TABLE IF NOT EXISTS operations(name TEXT PRIMARY KEY,updated INTEGER NOT NULL,data TEXT NOT NULL)')
+      db.prepare("INSERT OR IGNORE INTO operations VALUES('environment',?,?)").run(Date.now(), environment)
+      if (db.prepare("SELECT data FROM operations WHERE name='environment'").get().data !== environment)
+        throw Error('Datenbank und APP_ENV gehören zu unterschiedlichen Umgebungen.')
+    } catch (error) { db.close(); throw error }
+  }
   db.exec(`PRAGMA busy_timeout=10000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON;
     CREATE TABLE IF NOT EXISTS competitions(id TEXT PRIMARY KEY,data TEXT NOT NULL,rankings TEXT,scorers TEXT,updated INTEGER,error INTEGER,statsDue INTEGER DEFAULT 0,due INTEGER DEFAULT 0);
     CREATE TABLE IF NOT EXISTS games(id TEXT PRIMARY KEY,competition TEXT NOT NULL REFERENCES competitions(id),kickoff TEXT,status TEXT,data TEXT NOT NULL,detail TEXT,detailAt INTEGER,detailDue INTEGER,revision INTEGER DEFAULT 0,visible INTEGER DEFAULT 1);

@@ -54,6 +54,9 @@ fi
 install -d -m 0755 "$root"
 install -d -m 0700 "$conf" "$state"
 install -d -m 0700 -o 1000 -g 1000 "$state/data"
+if [[ ! -e $conf/network.env ]]; then install -m 0600 "$src/network.env" "$conf/network.env"; fi
+# shellcheck source=/dev/null
+source "$conf/network.env"
 install -m 0644 "$src"/{compose.yaml,Caddyfile} "$root/"
 install -m 0755 "$src"/{okhockeyctl,backup.sh} "$root/"
 ln -sfn "$root/okhockeyctl" /usr/local/sbin/okhockeyctl
@@ -113,10 +116,13 @@ systemctl daemon-reload
 "$root/okhockeyctl" start
 APP_IMAGE=$(cat "$state/current") docker compose -f "$root/compose.yaml" exec -T caddy caddy validate --config /etc/caddy/Caddyfile
 APP_IMAGE=$(cat "$state/current") docker compose -f "$root/compose.yaml" restart caddy
+if [[ ${CADDY_TLS_POLICY:-} == 'tls internal' ]]; then
+  APP_IMAGE=$(cat "$state/current") docker compose -f "$root/compose.yaml" cp caddy:/data/caddy/pki/authorities/local/root.crt "$conf/gateway-root.crt"
+fi
 "$root/okhockeyctl" backup run
 systemctl enable --now okhockey.service okhockey-backup.timer okhockey-monitor.timer okhockey-update.timer
 echo 'Backend eingerichtet. Admin-Passwort und Backup-Schlüssel liegen unter /etc/okhockey/.'
-if ! curl -fsS --retry 4 --retry-all-errors --retry-delay 3 --max-time 6 --resolve api.okhockey.de:443:127.0.0.1 https://api.okhockey.de/ready; then
+if ! "$root/okhockeyctl" ready; then
   echo 'HTTPS noch nicht bestätigt. DNS, Provider-Firewall und Caddy-Protokoll prüfen.' >&2
   exit 1
 fi

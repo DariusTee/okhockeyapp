@@ -40,9 +40,10 @@ export function readXml(xml) {
   if (!root || typeof root !== 'object') throw Error('Unbekannter Liga-Feed')
   return root
 }
+import '../settings.mjs'
 async function feed(name, c, number) {
   const url = new URL(
-    'https://service.liga.rollhockey.de/xml/' + name + '.aspx',
+    name + '.aspx', process.env.DRIV_FEED_URL,
   )
   url.searchParams.set('saisonid', c.seasonId)
   if (number) url.searchParams.set('spielnr', number)

@@ -48,6 +48,7 @@ async function main() {
     title: 'OKHockey · Push-Test',
     body,
   })
+  if (result === 'simulated') return console.log('Lokaler Test protokolliert. PUSH_MODE=simulate.')
   if (result !== 'sent') throw Error('Der Provider hat das Gerät abgelehnt.')
   console.log(
     new Date().toISOString() +

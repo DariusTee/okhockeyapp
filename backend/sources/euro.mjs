@@ -2,6 +2,7 @@ import { load } from 'cheerio'
 import { DateTime } from 'luxon'
 import { fetchText } from './index.mjs'
 
+import '../settings.mjs'
 export const finals = [
   [
     'em',
@@ -17,7 +18,7 @@ export const finals = [
   id,
   name,
   source: 'euro',
-  url: 'https://europe.worldskate.org/' + slug + '/',
+  url: process.env.WSE_URL + '/' + slug + '/',
   series: id,
   region: 'Europa',
   season: '2025',

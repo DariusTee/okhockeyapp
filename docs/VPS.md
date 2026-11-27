@@ -2,6 +2,8 @@
 
 Das Ziel ist `https://api.okhockey.de`. Der VPS lädt geprüfte Backend-Images aus der GitHub Container Registry (GHCR). Caddy übernimmt Zertifikate und HTTPS. API und Worker verwenden eine gemeinsame SQLite-Datenbank. Für den Start genügen ein dedizierter Ubuntu-Server, Zugriff auf DNS und das GitHub-Repository sowie die Zugangsdaten für die gewünschten externen Dienste.
 
+Für Windows, Android im WLAN und den sicheren Transfer von Sportdaten gibt es eine eigene [Anleitung für den lokalen Betrieb](LOKAL.md).
+
 ## 1. GitHub einmalig vorbereiten
 
 Das Backend-Repository ist `DariusTee/okhockeyapp`. Änderungen an den Release-Dateien auf `main` starten den Workflow. Vor der Erstinstallation muss ein erfolgreicher Lauf das Image `ghcr.io/dariustee/okhockeyapp:production` freigegeben haben. Der Workflow verwendet das von GitHub bereitgestellte `GITHUB_TOKEN` mit Schreibrecht für Packages. [Backend-Releases auf GitHub](https://github.com/DariusTee/okhockeyapp/actions/workflows/backend-release.yml)

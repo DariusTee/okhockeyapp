@@ -5,6 +5,13 @@ root=${OKHOCKEY_ROOT:-/opt/okhockey}
 state=${OKHOCKEY_STATE:-/var/lib/okhockey}
 conf=${OKHOCKEY_CONFIG:-/etc/okhockey}
 [[ -r $conf/image-repository && -w $state ]] || { echo 'Kein Zugriff auf die Betriebsdaten. Bitte mit sudo aufrufen.' >&2; exit 1; }
+# shellcheck source=/dev/null
+source "$conf/network.env"
+ready() {
+  local options=()
+  if [[ ${CADDY_TLS_POLICY:-} == 'tls internal' ]]; then options+=(--cacert "$conf/gateway-root.crt"); fi
+  curl -fsS --retry 3 --retry-all-errors --max-time 6 "${options[@]}" --resolve "$CADDY_SITE:443:$GATEWAY_IP" "https://$CADDY_SITE/ready"
+}
 repo=$(cat "$conf/image-repository")
 [[ $repo =~ ^ghcr\.io/[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$ ]]
 current=$(cat "$state/current" 2>/dev/null || true)
@@ -13,11 +20,12 @@ compose() {
 }
 activate() {
   compose "$1" up -d --wait --wait-timeout 210 || return 1
-  curl -fsS --max-time 5 http://127.0.0.1:4173/ready >/dev/null
+  curl -fsS --max-time 5 "http://$API_UPSTREAM/ready" >/dev/null
 }
 commit_file() { printf '%s\n' "$2" > "$1.tmp"; mv -f -- "$1.tmp" "$1"; }
 valid_digest() { [[ ${1%@*} == "$repo" && ${1##*@} =~ ^sha256:[a-f0-9]{64}$ ]]; }
 case ${1:-status} in
+  ready) ready; exit ;;
   status) compose "${current:?Erstinstallation fehlt}" ps; exit ;;
   logs) compose "${current:?}" logs --tail=100 "${@:2}"; exit ;;
   push-check) compose "${current:?}" exec -T worker node backend/push-check.mjs "${@:2}"; exit ;;
@@ -70,6 +78,29 @@ case ${1:-} in
       docker image rm "$obsolete" >/dev/null || true
     fi
     ;;
+  export|export-sports|import)
+    valid_digest "$current"
+    target=${2:?Datei angeben}
+    scratch=$(mktemp -d)
+    chown 1000:1000 "$scratch"
+    trap 'rm -f -- "$scratch"/snapshot.sqlite{,-wal,-shm}; rmdir -- "$scratch"' EXIT
+    transfer() {
+      compose "$current" run --rm --no-deps -T -v "$scratch:/transfer" worker node backend/transfer.mjs "$1" /transfer/snapshot.sqlite
+    }
+    if [[ $1 == import ]]; then
+      install -m 0400 -o 1000 -g 1000 -- "$target" "$scratch/snapshot.sqlite"
+      "$root/backup.sh" run
+      compose "$current" stop worker api
+      result=0
+      transfer import || result=$?
+      activate "$current"
+      exit "$result"
+    else
+      [[ ! -e $target && ! -L $target ]] || { echo 'Ziel existiert bereits.' >&2; exit 1; }
+      transfer "$1"
+      ( set -C; cat "$scratch/snapshot.sqlite" > "$target" )
+    fi
+    ;;
   backup) "$root/backup.sh" "${@:2}" ;;
   monitor)
     valid_digest "$current"
@@ -84,7 +115,7 @@ case ${1:-} in
         stopped|missing) echo "$service ist ausgefallen. Start."; compose "$current" up -d "$service";;
       esac
     done
-    curl --fail --silent --show-error --max-time 10 --resolve api.okhockey.de:443:127.0.0.1 https://api.okhockey.de/ready >/dev/null
+    ready >/dev/null
     last=$(cat "$state/backup-ok" 2>/dev/null || echo 0)
     (( $(date +%s) - last < 36*3600 )) || { echo 'Letztes vollständiges Backup älter als 36 Stunden.' >&2; exit 1; }
     # shellcheck source=/dev/null

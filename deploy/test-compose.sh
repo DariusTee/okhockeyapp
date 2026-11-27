@@ -8,7 +8,8 @@ trap '"${dc[@]}" down -v; rm -rf -- "$work"' EXIT
 sudo install -d -m 0755 /opt/okhockey /etc/okhockey
 sudo install -d -m 0700 -o 1000 -g 1000 /var/lib/okhockey/data
 # Only the isolated runner uses Caddy's internal CA. No DNS or public ACME request.
-sed '/^api.okhockey.de {/a\    tls internal' deploy/vps/Caddyfile | sudo tee /opt/okhockey/Caddyfile >/dev/null
+sudo cp deploy/vps/Caddyfile /opt/okhockey/Caddyfile
+sed 's/^CADDY_TLS_POLICY=.*/CADDY_TLS_POLICY="tls internal"/' deploy/vps/network.env | sudo tee /etc/okhockey/network.env >/dev/null
 printf 'PROXY_TOKEN=ci-test-only\n' | sudo tee /etc/okhockey/proxy.env >/dev/null
 printf 'ADMIN_PASSWORD_SHA256=%s\nAPI_REQUESTS_PER_MINUTE=4\n' "$(printf test-only | sha256sum | cut -d' ' -f1)" | sudo tee /etc/okhockey/api.env >/dev/null
 sudo touch /etc/okhockey/worker.env

@@ -15,6 +15,7 @@ content/clips/analysis/
 *.log
 
 /runtime/
+/.local/
 /mobile/dist/
 /mobile/.env*
 !/mobile/.env.example

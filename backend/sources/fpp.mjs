@@ -2,7 +2,8 @@ import { load } from 'cheerio'
 import { DateTime } from 'luxon'
 import { fetchText } from './index.mjs'
 const clean = (text) => text.replace(/\s+/g, ' ').trim()
-const base = 'https://hp.fpp.pt'
+import '../settings.mjs'
+const base = process.env.FPP_URL
 async function rankingPage(c) {
   const html = await fetchText(c.url.replace('/Competicao/', '/Classificacao/'))
   const $ = load(html)

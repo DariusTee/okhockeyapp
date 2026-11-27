@@ -17,11 +17,11 @@ services:
     <<: *backend
     network_mode: host
     env_file:
+      - /etc/okhockey/network.env
       - /etc/okhockey/api.env
       - /etc/okhockey/proxy.env
     environment:
-      HOST: 127.0.0.1
-      PORT: 4173
+      APP_ENV: production
       DATABASE_PATH: /project/runtime/hockey.sqlite
     healthcheck:
       test: ["CMD","node","backend/healthcheck.mjs","api"]
@@ -34,6 +34,7 @@ services:
     command: ["node","backend/worker.mjs"]
     env_file: [/etc/okhockey/worker.env]
     environment:
+      APP_ENV: production
       DATABASE_PATH: /project/runtime/hockey.sqlite
     healthcheck:
       test: ["CMD","node","backend/healthcheck.mjs","worker"]
@@ -45,7 +46,7 @@ services:
     image: caddy:2-alpine
     restart: unless-stopped
     network_mode: host
-    env_file: [/etc/okhockey/proxy.env]
+    env_file: [/etc/okhockey/proxy.env, /etc/okhockey/network.env]
     volumes:
       - /opt/okhockey/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data

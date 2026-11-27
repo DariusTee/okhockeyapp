@@ -1,8 +1,8 @@
 import { load } from 'cheerio'
 import { DateTime } from 'luxon'
 import { fetchText } from './index.mjs'
-const url =
-  'https://europe.worldskate.org/the-complete-schedule-of-the-wse-rink-hockey-european-cups/'
+import '../settings.mjs'
+const url = process.env.WSE_URL + '/the-complete-schedule-of-the-wse-rink-hockey-european-cups/'
 export const cups = [
   ['champions', 'WSE Champions League Men'],
   ['champions-women', 'WSE Champions League Women'],

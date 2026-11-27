@@ -1,0 +1,60 @@
+name: okhockey-dev
+x-backend: &backend
+  image: ${APP_IMAGE:?APP_IMAGE fehlt}
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=128m,mode=1777"]
+  volumes: [data:/project/runtime]
+  environment: &environment
+    APP_ENV: development
+    DATABASE_PATH: /project/runtime/hockey.sqlite
+services:
+  caddy:
+    image: ${CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    env_file: ["${DEV_STATE}/proxy.env"]
+    environment:
+      LAN_HOST: ${LAN_HOST:?LAN_HOST fehlt}
+      LOCAL_CADDY_CONFIG_SHA: ${LOCAL_CADDY_CONFIG_SHA:-}
+      API_UPSTREAM: ${API_UPSTREAM:?API_UPSTREAM fehlt}
+    ports: ["${LAN_HOST}:${LAN_PORT:-8443}:443"]
+    volumes:
+      - ./deploy/local/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - gateway-config:/config
+  api:
+    <<: *backend
+    network_mode: service:caddy
+    env_file: ["${DEV_STATE}/api.env", "${DEV_STATE}/proxy.env"]
+    environment:
+      <<: *environment
+      HOST: ${API_HOST:-127.0.0.1}
+      PORT: ${API_PORT:-4173}
+    healthcheck:
+      test: ["CMD","node","backend/healthcheck.mjs","api"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  worker:
+    <<: *backend
+    env_file: ["${DEV_STATE}/worker.env"]
+    command: ["node","backend/worker.mjs"]
+    healthcheck:
+      test: ["CMD","node","backend/healthcheck.mjs","worker"]
+      start_period: 100s
+      interval: 15s
+      timeout: 6s
+      retries: 4
+  transfer:
+    <<: *backend
+    restart: "no"
+    profiles: [tools]
+    entrypoint: ["node","backend/transfer.mjs"]
+    volumes: [data:/project/runtime, "${DEV_STATE}/transfer:/transfer"]
+volumes:
+  data:
+  certificates:
+  gateway-config:
